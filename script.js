@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const themeIcon = document.getElementById('theme-icon');
   const root = document.documentElement;
 
-  const savedTheme = localStorage.getItem('rutt_theme_v3') || 'light';
+  const savedTheme = localStorage.getItem('rutt_theme_v4') || 'light';
   applyTheme(savedTheme);
 
   function applyTheme(theme) {
@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       const target = current === 'dark' ? 'light' : 'dark';
       applyTheme(target);
-      localStorage.setItem('rutt_theme_v3', target);
+      localStorage.setItem('rutt_theme_v4', target);
     });
   }
 

@@ -1,6 +1,6 @@
 # Rutt Postiwala — Data Analytics Portfolio
 
-Official portfolio of **Rutt Postiwala** ([LinkedIn](https://www.linkedin.com/in/rutt-postiwala-662416448) · [GitHub](https://github.com/Ruttposty15) · [Tableau Public](https://public.tableau.com/app/profile/rutt.postiwala)), hosted on GitHub Pages with an **Executive Corporate Slate & Sapphire** theme (light default + slate-navy dark mode toggle).
+Official portfolio of **Rutt Postiwala** ([LinkedIn](https://www.linkedin.com/in/rutt-postiwala-662416448) · [GitHub](https://github.com/Ruttposty15) · [Tableau Public](https://public.tableau.com/app/profile/rutt.postiwala)), hosted on GitHub Pages with an **Executive Deep Plum & Pearl** theme (light default + obsidian violet dark mode toggle).
 
 **Live Site:** https://ruttposty15.github.io/
 
@@ -11,7 +11,7 @@ Official portfolio of **Rutt Postiwala** ([LinkedIn](https://www.linkedin.com/in
 
 ## Files
 - `index.html` — Semantic portfolio markup & SEO / Open Graph / JSON-LD metadata
-- `style.css` — Executive white, slate, navy, and royal sapphire design system
+- `style.css` — Executive white, pearl, obsidian, and deep plum design system
 - `script.js` — Theme toggle, smooth scroll, scroll spy, typewriter, and copy-email engine
 - `favicon.svg` — Custom **RP** executive navy monogram
 - `assets/profile.jpg` — Profile headshot
