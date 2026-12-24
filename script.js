@@ -4,31 +4,31 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
-  // 1. Dark / Light Mode Theme System
+  // 1. Light (Warm Editorial Default) / Dark (Botanical) Theme System
   // --------------------------------------------------------------------------
   const themeBtn = document.getElementById('theme-toggle');
   const themeIcon = document.getElementById('theme-icon');
   const root = document.documentElement;
 
-  const savedTheme = localStorage.getItem('rutt_theme') || 'dark';
+  const savedTheme = localStorage.getItem('rutt_theme_v2') || 'light';
   applyTheme(savedTheme);
 
   function applyTheme(theme) {
-    if (theme === 'light') {
-      root.setAttribute('data-theme', 'light');
-      if (themeIcon) themeIcon.textContent = '🌙';
+    if (theme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      if (themeIcon) themeIcon.textContent = '☀️';
     } else {
       root.removeAttribute('data-theme');
-      if (themeIcon) themeIcon.textContent = '☀️';
+      if (themeIcon) themeIcon.textContent = '🌙';
     }
   }
 
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
-      const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-      const target = current === 'light' ? 'dark' : 'light';
+      const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const target = current === 'dark' ? 'light' : 'dark';
       applyTheme(target);
-      localStorage.setItem('rutt_theme', target);
+      localStorage.setItem('rutt_theme_v2', target);
     });
   }
 
