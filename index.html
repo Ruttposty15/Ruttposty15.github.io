@@ -7,7 +7,7 @@
   <!-- Primary Meta Tags -->
   <title>Rutt Postiwala — Data Analyst &amp; Computer Engineer</title>
   <meta name="title" content="Rutt Postiwala — Data Analyst &amp; Computer Engineer" />
-  <meta name="description" content="Dark editorial portfolio of Rutt Postiwala — Data Analyst skilled in Excel, SQL, Tableau, Power BI, Python, and Java. B.E. Computer Engineering (GTU). Based in Surat, Gujarat." />
+  <meta name="description" content="Bento dashboard portfolio of Rutt Postiwala — Data Analyst skilled in Excel, SQL, Tableau, Power BI, Python, and Java. B.E. Computer Engineering (GTU). Surat, Gujarat." />
   <meta name="keywords" content="Rutt Postiwala, Ruttposty15, Data Analyst, Excel, SQL, Tableau, Power BI, Python, Java, GTU, Surat, SWYNEX Technologies, UpHold Solution LLP, Blinkit Data Analysis" />
   <meta name="author" content="Rutt Postiwala" />
   <meta name="robots" content="index, follow" />
@@ -27,15 +27,15 @@
   <meta property="twitter:image" content="https://ruttposty15.github.io/assets/profile.jpg" />
 
   <link rel="canonical" href="https://ruttposty15.github.io/" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=8.0" />
-  <link rel="apple-touch-icon" href="favicon.svg?v=8.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=9.0" />
+  <link rel="apple-touch-icon" href="favicon.svg?v=9.0" />
 
   <!-- Fonts: Space Grotesk + Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=8.0" />
+  <link rel="stylesheet" href="style.css?v=9.0" />
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -68,310 +68,330 @@
 <body>
   <div id="scroll-progress"></div>
 
-  <!-- Minimal Masthead -->
-  <header class="masthead" id="top">
-    <div class="container masthead-inner">
-      <a href="#top" class="brand">
-        <img src="favicon.svg?v=8.0" alt="RP Logo" />
+  <!-- Slim Top Bar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#overview" class="brand">
+        <img src="favicon.svg?v=9.0" alt="RP Logo" />
         <span>Rutt Postiwala</span>
       </a>
-      <div class="masthead-right">
-        <span class="status-tag"><span class="status-dot"></span>Open to Work</span>
-        <button class="theme-switch" id="theme-toggle" aria-label="Toggle theme">
+
+      <nav class="nav" aria-label="Main Navigation">
+        <a href="#overview" class="nav-link active">Overview</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">
           <span id="theme-icon">☀️</span>
           <span id="theme-label">Light</span>
         </button>
+        <button class="menu-btn" id="menu-btn" aria-label="Toggle menu" aria-expanded="false">☰</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Centered Hero -->
-    <section class="hero reveal visible" id="hero">
-      <div class="hero-avatar-wrap">
-        <img src="assets/profile.jpg" alt="Rutt Postiwala" class="hero-avatar" />
-      </div>
-      <div class="hero-eyebrow">Data Analyst · Surat, Gujarat, India</div>
-      <h1 class="hero-title">Rutt <span>Postiwala</span></h1>
-      <div class="hero-type">
-        <span id="typewriter-text">Excel · SQL · Tableau · Power BI · Python · Java</span>
-        <span class="caret"></span>
-      </div>
-      <p class="hero-desc">
-        Computer Engineering graduate from <strong>Gujarat Technological University (GTU)</strong> turning complex datasets into clear, decision-ready business insights using Python, SQL, Tableau, and Power BI — backed by hands-on Android development experience.
-      </p>
-      <div class="hero-actions">
-        <a href="https://public.tableau.com/app/profile/rutt.postiwala/viz/Blinkit_17971868978350/Dashboard12" target="_blank" rel="noopener" class="btn btn-primary">
-          Tableau Dashboard ↗
-        </a>
-        <a href="https://www.linkedin.com/in/rutt-postiwala-662416448" target="_blank" rel="noopener" class="btn btn-outline">
-          LinkedIn ↗
-        </a>
-        <a href="https://github.com/Ruttposty15" target="_blank" rel="noopener" class="btn btn-outline">
-          GitHub ↗
-        </a>
-        <button class="btn btn-outline js-copy-email" data-email="ruttposty15@gmail.com">
-          Copy Email
-        </button>
-      </div>
-    </section>
+  <!-- Mobile Dropdown Menu -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile Navigation">
+    <a href="#overview">Overview</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
 
-    <!-- Hairline Metrics Strip -->
-    <div class="metrics-strip reveal">
-      <div class="metric-cell">
-        <div class="metric-num">8,523</div>
-        <div class="metric-lbl">Records Cleaned &amp; Analyzed</div>
-      </div>
-      <div class="metric-cell">
-        <div class="metric-num">$1.20M</div>
-        <div class="metric-lbl">Grocery Sales Modeled</div>
-      </div>
-      <div class="metric-cell">
-        <div class="metric-num">2</div>
-        <div class="metric-lbl">Industry Internships</div>
-      </div>
-      <div class="metric-cell">
-        <div class="metric-num">13</div>
-        <div class="metric-lbl">Verified Technical Skills</div>
-      </div>
-    </div>
+  <!-- 12-COLUMN BENTO DASHBOARD -->
+  <main class="bento-main">
+    <div class="wrap">
+      <div class="bento-grid">
 
-    <!-- 01. PROJECTS -->
-    <section class="split-section reveal" id="projects">
-      <div>
-        <span class="rail-num">01 / WORK</span>
-        <h2 class="rail-title">Projects</h2>
-        <p class="rail-note">End-to-end analytics case studies, BI dashboards, and mobile software.</p>
-      </div>
-      <div class="stack">
-        <article class="card card-accent">
-          <div class="badges">
-            <span class="badge badge-gold">Flagship Capstone</span>
-            <span class="badge badge-live">Live Dashboard</span>
-            <span class="badge">Python</span>
-            <span class="badge">Tableau</span>
+        <!-- ROW 1: HERO INTRO + PORTRAIT -->
+        <section class="tile tile-rose span-8 reveal visible" id="overview" data-section="overview">
+          <div>
+            <div class="status-pill"><span class="status-dot"></span>Open to Work · On-site · Hybrid · Remote</div>
+            <h1 class="hero-title">Hi, I'm <span>Rutt Postiwala</span></h1>
+            <div class="typewriter-row">
+              <span id="typewriter-text">Excel · SQL · Tableau · Power BI · Python · Java</span>
+              <span class="caret"></span>
+            </div>
+            <p class="hero-bio">
+              Computer Engineering graduate from <strong>Gujarat Technological University (GTU)</strong> and aspiring <strong>Data Analyst</strong> turning raw datasets into clear, decision-ready business insights — combining Python, SQL, Tableau, and Power BI with hands-on Android development experience.
+            </p>
           </div>
-          <h3>Blinkit Grocery Sales Analysis</h3>
-          <p>
-            End-to-end Data Analytics capstone for the <strong>SWYNEX Technologies Data Analyst Internship</strong> across <strong>8,523 rows × 12 columns</strong>, <strong>1,559 unique items</strong>, and <strong>10 outlets</strong>. Covers Python data cleaning, exploratory data analysis (6 custom charts), an interactive Tableau Public executive dashboard, and retail strategy recommendations.
-          </p>
-          <div class="mini-stats">
-            <div class="mini-stat">
-              <strong>$1,201,681</strong>
-              <span>Total Sales Analyzed</span>
+          <div class="btn-row">
+            <a href="https://public.tableau.com/app/profile/rutt.postiwala/viz/Blinkit_17971868978350/Dashboard12" target="_blank" rel="noopener" class="btn btn-primary">
+              Live Tableau Dashboard ↗
+            </a>
+            <a href="https://www.linkedin.com/in/rutt-postiwala-662416448" target="_blank" rel="noopener" class="btn btn-outline">
+              LinkedIn ↗
+            </a>
+            <a href="https://github.com/Ruttposty15" target="_blank" rel="noopener" class="btn btn-outline">
+              GitHub ↗
+            </a>
+          </div>
+        </section>
+
+        <aside class="tile portrait-tile span-4 reveal visible">
+          <div class="avatar-frame">
+            <img src="assets/profile.jpg" alt="Rutt Postiwala" />
+          </div>
+          <div class="portrait-name">Rutt Postiwala</div>
+          <div class="portrait-meta">Data Analyst · Surat, Gujarat, India</div>
+          <div class="social-row">
+            <a href="https://www.linkedin.com/in/rutt-postiwala-662416448" target="_blank" rel="noopener" class="social-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              LinkedIn
+            </a>
+            <a href="https://github.com/Ruttposty15" target="_blank" rel="noopener" class="social-pill">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              GitHub
+            </a>
+            <a href="https://public.tableau.com/app/profile/rutt.postiwala" target="_blank" rel="noopener" class="social-pill">
+              Tableau
+            </a>
+          </div>
+          <button class="btn btn-outline btn-sm js-copy-email" data-email="ruttposty15@gmail.com">
+            Copy Email · ruttposty15@gmail.com
+          </button>
+        </aside>
+
+        <!-- ROW 2: 4 KPI TILES -->
+        <div class="tile kpi-tile span-3 reveal">
+          <div class="kpi-num">8,523</div>
+          <div class="kpi-lbl">Records Cleaned &amp; Analyzed</div>
+        </div>
+        <div class="tile kpi-tile span-3 reveal">
+          <div class="kpi-num">$1.20M</div>
+          <div class="kpi-lbl">Grocery Sales Modeled</div>
+        </div>
+        <div class="tile kpi-tile span-3 reveal">
+          <div class="kpi-num">2</div>
+          <div class="kpi-lbl">Industry Internships</div>
+        </div>
+        <div class="tile kpi-tile span-3 reveal">
+          <div class="kpi-num">13</div>
+          <div class="kpi-lbl">Verified LinkedIn Skills</div>
+        </div>
+
+        <!-- ROW 3: PROJECTS BENTO -->
+        <section class="tile tile-rose span-8 reveal" id="projects" data-section="projects">
+          <div>
+            <span class="tile-label">Featured Capstone · SWYNEX Technologies</span>
+            <div class="tag-row">
+              <span class="tag tag-rose">Python · Pandas · Seaborn</span>
+              <span class="tag tag-live">Live on Tableau Public</span>
+              <span class="tag">1,559 Items · 10 Outlets</span>
             </div>
-            <div class="mini-stat">
-              <strong>$140.99</strong>
-              <span>Avg Sales (Median $143.01)</span>
-            </div>
-            <div class="mini-stat">
-              <strong>3.97 / 5.0</strong>
-              <span>Average Rating</span>
+            <h2>Blinkit Grocery Sales Analysis</h2>
+            <p>
+              End-to-end retail data analytics project spanning automated data cleaning, statistical exploratory data analysis with 6 custom visualizations, an interactive Tableau Public executive dashboard, and actionable retail strategy recommendations across <strong>8,523 rows × 12 columns</strong>.
+            </p>
+            <div class="sub-metrics">
+              <div class="sub-metric">
+                <strong>$1,201,681</strong>
+                <span>Total Sales</span>
+              </div>
+              <div class="sub-metric">
+                <strong>$140.99</strong>
+                <span>Avg Sales (Median $143.01)</span>
+              </div>
+              <div class="sub-metric">
+                <strong>3.97 / 5.0</strong>
+                <span>Avg Rating</span>
+              </div>
             </div>
           </div>
-          <div class="card-actions">
+          <div class="btn-row">
             <a href="https://public.tableau.com/app/profile/rutt.postiwala/viz/Blinkit_17971868978350/Dashboard12" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open Tableau Dashboard ↗</a>
             <a href="https://github.com/Ruttposty15/blinkit-data-cleaning" target="_blank" rel="noopener" class="btn btn-outline btn-sm">View GitHub Repo ↗</a>
           </div>
-        </article>
+        </section>
 
-        <div class="two-col">
-          <article class="card">
-            <div class="badges">
-              <span class="badge badge-gold">Tasks 01 &amp; 02</span>
-              <span class="badge">Jupyter</span>
+        <div class="tile-stack span-4">
+          <article class="tile reveal">
+            <div>
+              <span class="tile-label">Tasks 01 &amp; 02 · Python</span>
+              <h3>Cleaning &amp; EDA Notebooks</h3>
+              <p>Handled duplicates, missing values, zero-visibility anomalies, and label cleanup with <code>pandas</code>, <code>numpy</code>, <code>matplotlib</code>, and <code>seaborn</code>.</p>
             </div>
-            <h4>Cleaning Pipeline &amp; EDA Charts</h4>
-            <p>
-              Resolved duplicates, missing values, zero-visibility anomalies, and inconsistent labels with <code>pandas</code>, <code>numpy</code>, <code>matplotlib</code>, and <code>seaborn</code>.
-            </p>
-            <div class="card-actions">
-              <a href="https://github.com/Ruttposty15/blinkit-data-cleaning" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Explore Notebooks ↗</a>
+            <div class="tile-link-foot">
+              <a href="https://github.com/Ruttposty15/blinkit-data-cleaning" target="_blank" rel="noopener">View Notebooks ↗</a>
+              <span>Jupyter</span>
             </div>
           </article>
 
-          <article class="card">
-            <div class="badges">
-              <span class="badge badge-gold">Android App</span>
-              <span class="badge">Java</span>
+          <article class="tile reveal">
+            <div>
+              <span class="tile-label">Android App · UpHold Solution LLP</span>
+              <h3>Photo Collage Maker</h3>
+              <p>Multi-photo collage builder with custom backgrounds, text, stickers, image replace/edit, tattoos, effects, and filters.</p>
             </div>
-            <h4>Photo Collage Maker</h4>
-            <p>
-              Developed at <strong>UpHold Solution LLP</strong>. Multi-photo collage builder with custom backgrounds, text, stickers, image replace/edit, tattoos, effects, and filters.
-            </p>
-            <div class="card-actions">
-              <a href="https://www.linkedin.com/in/rutt-postiwala-662416448" target="_blank" rel="noopener" class="btn btn-outline btn-sm">View on LinkedIn ↗</a>
+            <div class="tile-link-foot">
+              <a href="https://www.linkedin.com/in/rutt-postiwala-662416448" target="_blank" rel="noopener">View on LinkedIn ↗</a>
+              <span>Java · Android</span>
             </div>
           </article>
         </div>
-      </div>
-    </section>
 
-    <!-- 02. EXPERIENCE -->
-    <section class="split-section reveal" id="experience">
-      <div>
-        <span class="rail-num">02 / CAREER</span>
-        <h2 class="rail-title">Experience</h2>
-        <p class="rail-note">Data analytics &amp; mobile engineering internships in Surat.</p>
-      </div>
-      <div>
-        <div class="entry-row">
-          <div class="entry-head">
-            <h3 class="entry-title">Data Analyst Intern</h3>
-            <span class="entry-date">2026 · Capstone</span>
+        <!-- ROW 4: EXPERIENCE -->
+        <section class="tile span-6 reveal" id="experience" data-section="experience">
+          <div>
+            <span class="tile-label">Experience · 2026</span>
+            <div class="role-head">
+              <div>
+                <h3>Data Analyst Intern</h3>
+                <div class="role-org">SWYNEX Technologies · Surat, Gujarat</div>
+              </div>
+              <span class="role-date">Capstone</span>
+            </div>
+            <ul class="role-list">
+              <li>Cleaned and standardized <strong>8,523 sales records</strong> in Python (<code>pandas</code>, <code>numpy</code>) inside Jupyter Notebook.</li>
+              <li>Built <strong>6 EDA visualizations</strong> using <code>matplotlib</code> and <code>seaborn</code> covering pricing, categories, and outlet tiers.</li>
+              <li>Published an interactive <strong>Tableau Public</strong> dashboard with KPI cards, dynamic Top N slider, and cross-filtering.</li>
+              <li>Delivered retail recommendations across Supermarket Type1/Type3 and Tier 3 markets.</li>
+            </ul>
           </div>
-          <div class="entry-org">SWYNEX Technologies · Surat, Gujarat</div>
-          <ul class="entry-list">
-            <li>Cleaned and standardized <strong>8,523 grocery sales records</strong> in Python (<code>pandas</code>, <code>numpy</code>) inside Jupyter Notebook.</li>
-            <li>Executed EDA using <code>matplotlib</code> and <code>seaborn</code>, producing <strong>6 visualizations</strong> across pricing, categories, and outlet tiers.</li>
-            <li>Built an interactive <strong>Tableau Public</strong> dashboard with KPI cards, dynamic Top N slider, cross-filtering, and a summary table.</li>
-            <li>Recommended scaling Supermarket Type3 practices, focusing Grocery Stores on essentials, and protecting top Low Fat SKUs.</li>
-          </ul>
-        </div>
+        </section>
 
-        <div class="entry-row">
-          <div class="entry-head">
-            <h3 class="entry-title">Android Developer Intern</h3>
-            <span class="entry-date">Jan 2023 – Jun 2023 · 6 mos</span>
+        <section class="tile span-6 reveal">
+          <div>
+            <span class="tile-label">Experience · 6 Months</span>
+            <div class="role-head">
+              <div>
+                <h3>Android Developer Intern</h3>
+                <div class="role-org">UpHold Solution LLP · Surat, Gujarat</div>
+              </div>
+              <span class="role-date">Jan – Jun 2023</span>
+            </div>
+            <ul class="role-list">
+              <li>Developed the <strong>Photo Collage Maker</strong> Android application on-site in Java and Android Studio.</li>
+              <li>Implemented multi-photo selection, collage layouts, backgrounds, text, and stickers.</li>
+              <li>Added image replacement/editing, tattoos, effects, and visual filters.</li>
+            </ul>
           </div>
-          <div class="entry-org">UpHold Solution LLP · Surat, Gujarat (On-site)</div>
-          <ul class="entry-list">
-            <li>Built the <strong>Photo Collage Maker</strong> Android application enabling multi-photo selection and custom collage creation.</li>
-            <li>Implemented interactive editing features including backgrounds, text, stickers, image replacement/editing, tattoos, effects, and filters.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- 03. EDUCATION -->
-    <section class="split-section reveal" id="education">
-      <div>
-        <span class="rail-num">03 / STUDY</span>
-        <h2 class="rail-title">Education</h2>
-        <p class="rail-note">Computer Engineering background at GTU.</p>
-      </div>
-      <div class="two-col">
-        <div class="card">
-          <div class="badges"><span class="badge badge-gold">Aug 2020 – May 2023</span></div>
-          <h4>B.E. — Computer Engineering</h4>
-          <p class="entry-org">Gujarat Technological University (GTU)</p>
-          <p>Focused on Java, C++, Python, SQL, Database Management Systems (DBMS), Databases, and Android Studio.</p>
-        </div>
-
-        <div class="card">
-          <div class="badges"><span class="badge badge-gold">Aug 2017 – May 2020</span></div>
-          <h4>Diploma — Computer Engineering</h4>
-          <p class="entry-org">Gujarat Technological University (GTU)</p>
-          <p>Focused on C Programming, PHP, Android Studio, and core computer science fundamentals.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04. SKILLS -->
-    <section class="split-section reveal" id="skills">
-      <div>
-        <span class="rail-num">04 / STACK</span>
-        <h2 class="rail-title">Skills</h2>
-        <p class="rail-note">All 13 verified skills from LinkedIn &amp; project work.</p>
-      </div>
-      <div>
-        <div class="skill-row">
-          <span class="skill-cat">Analytics &amp; BI</span>
-          <div class="chip-wrap">
-            <span class="chip chip-gold">Microsoft Power BI</span>
-            <span class="chip chip-gold">Tableau</span>
-            <span class="chip">Microsoft Excel</span>
-            <span class="chip">Statistics</span>
+        <!-- ROW 5: EDUCATION + CERTIFICATIONS -->
+        <section class="tile span-6 reveal" id="education" data-section="education">
+          <div>
+            <span class="tile-label">Education · GTU</span>
+            <div class="edu-list">
+              <div class="edu-item">
+                <span class="edu-year">Aug 2020 – May 2023</span>
+                <h4>B.E. — Computer Engineering</h4>
+                <div class="edu-school">Gujarat Technological University (GTU)</div>
+                <p>Java, C++, Python, SQL, Database Management Systems (DBMS), Databases &amp; Android Studio.</p>
+              </div>
+              <div class="edu-item">
+                <span class="edu-year">Aug 2017 – May 2020</span>
+                <h4>Diploma — Computer Engineering</h4>
+                <div class="edu-school">Gujarat Technological University (GTU)</div>
+                <p>C Programming, PHP, Android Studio &amp; core computer science fundamentals.</p>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="skill-row">
-          <span class="skill-cat">Programming &amp; Data</span>
-          <div class="chip-wrap">
-            <span class="chip chip-gold">Python</span>
-            <span class="chip chip-gold">SQL</span>
-            <span class="chip">DBMS</span>
-            <span class="chip">Databases</span>
-            <span class="chip">PHP</span>
-          </div>
-        </div>
-        <div class="skill-row">
-          <span class="skill-cat">Software &amp; Mobile</span>
-          <div class="chip-wrap">
-            <span class="chip">Java</span>
-            <span class="chip">Android Studio</span>
-            <span class="chip">C++</span>
-            <span class="chip">C</span>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- 05. CERTIFICATIONS -->
-    <section class="split-section reveal" id="certifications">
-      <div>
-        <span class="rail-num">05 / CREDENTIALS</span>
-        <h2 class="rail-title">Certifications</h2>
-        <p class="rail-note">Verified certificates and published BI workbooks.</p>
-      </div>
-      <div class="two-col">
-        <div class="card card-accent">
-          <div class="badges"><span class="badge badge-gold">Issued Nov 2026</span></div>
-          <h4>30 Days Power BI Micro Course</h4>
-          <p class="entry-org">SkillCourse · ID: <code>SC-ITAAGUZZCK</code></p>
-          <div class="card-actions">
-            <a href="https://edu.skillcourse.in/view-certificate/SC-ITAAGUZZCK" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Verify Certificate ↗</a>
-          </div>
-        </div>
+        <section class="tile span-6 reveal">
+          <div>
+            <span class="tile-label">Certifications &amp; Publications</span>
+            <div class="edu-list">
+              <div class="cert-item">
+                <div class="cert-item-top">
+                  <div>
+                    <h4>30 Days Power BI Micro Course</h4>
+                    <div class="cert-item-sub">SkillCourse · Issued Nov 2026 · <code>SC-ITAAGUZZCK</code></div>
+                  </div>
+                  <span class="tag tag-rose">Verified</span>
+                </div>
+                <div>
+                  <a href="https://edu.skillcourse.in/view-certificate/SC-ITAAGUZZCK" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Verify Certificate ↗</a>
+                </div>
+              </div>
 
-        <div class="card">
-          <div class="badges"><span class="badge badge-live">Public BI</span></div>
-          <h4>Tableau Public Portfolio</h4>
-          <p class="entry-org">rutt.postiwala · Workbook: <code>Blinkit.twbx</code></p>
-          <div class="card-actions">
-            <a href="https://public.tableau.com/app/profile/rutt.postiwala/viz/Blinkit_17971868978350/Dashboard12" target="_blank" rel="noopener" class="btn btn-outline btn-sm">View Visualization ↗</a>
+              <div class="cert-item">
+                <div class="cert-item-top">
+                  <div>
+                    <h4>Tableau Public BI Portfolio</h4>
+                    <div class="cert-item-sub">rutt.postiwala · Workbook: <code>Blinkit.twbx</code></div>
+                  </div>
+                  <span class="tag tag-live">Live</span>
+                </div>
+                <div>
+                  <a href="https://public.tableau.com/app/profile/rutt.postiwala/viz/Blinkit_17971868978350/Dashboard12" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Open Visualization ↗</a>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- 06. CONTACT -->
-    <section class="split-section reveal" id="contact">
-      <div>
-        <span class="rail-num">06 / CONNECT</span>
-        <h2 class="rail-title">Contact</h2>
-        <p class="rail-note">Open to On-site, Hybrid &amp; Remote Data Analyst roles.</p>
+        <!-- ROW 6: SKILLS (ALL 13) -->
+        <section class="tile span-12 reveal" id="skills" data-section="skills">
+          <div>
+            <span class="tile-label">Verified LinkedIn Skills · 13</span>
+            <div class="skills-3col">
+              <div>
+                <div class="skill-col-title">Analytics &amp; BI</div>
+                <div class="chip-wrap">
+                  <span class="chip chip-accent">Microsoft Power BI</span>
+                  <span class="chip chip-accent">Tableau</span>
+                  <span class="chip">Microsoft Excel</span>
+                  <span class="chip">Statistics</span>
+                </div>
+              </div>
+              <div>
+                <div class="skill-col-title">Programming &amp; Data</div>
+                <div class="chip-wrap">
+                  <span class="chip chip-accent">Python</span>
+                  <span class="chip chip-accent">SQL</span>
+                  <span class="chip">DBMS</span>
+                  <span class="chip">Databases</span>
+                  <span class="chip">PHP</span>
+                </div>
+              </div>
+              <div>
+                <div class="skill-col-title">Software &amp; Mobile</div>
+                <div class="chip-wrap">
+                  <span class="chip">Java</span>
+                  <span class="chip">Android Studio</span>
+                  <span class="chip">C++</span>
+                  <span class="chip">C</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROW 7: CONTACT CTA -->
+        <section class="tile tile-rose contact-tile span-12 reveal" id="contact" data-section="contact">
+          <div>
+            <span class="tile-label">Let's Connect</span>
+            <h2>Ready to turn data into impact.</h2>
+            <p>Open to Data Analyst roles (On-site · Hybrid · Remote in Surat &amp; beyond). Reach out at <code>ruttposty15@gmail.com</code> or connect below.</p>
+          </div>
+          <div class="btn-row">
+            <a href="https://www.linkedin.com/in/rutt-postiwala-662416448" target="_blank" rel="noopener" class="btn btn-primary">LinkedIn ↗</a>
+            <a href="https://github.com/Ruttposty15" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
+            <a href="mailto:ruttposty15@gmail.com" class="btn btn-outline">Send Email</a>
+          </div>
+        </section>
+
       </div>
-      <div class="card">
-        <h3>Let's build insights together.</h3>
-        <p>Reach out directly at <code>ruttposty15@gmail.com</code> or connect across LinkedIn, GitHub, and Tableau Public.</p>
-        <div class="card-actions">
-          <a href="https://www.linkedin.com/in/rutt-postiwala-662416448" target="_blank" rel="noopener" class="btn btn-primary btn-sm">LinkedIn ↗</a>
-          <a href="https://github.com/Ruttposty15" target="_blank" rel="noopener" class="btn btn-outline btn-sm">GitHub ↗</a>
-          <a href="https://public.tableau.com/app/profile/rutt.postiwala" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Tableau Public ↗</a>
-          <a href="mailto:ruttposty15@gmail.com" class="btn btn-outline btn-sm">Send Email</a>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
-  <footer class="footer container">
+  <footer class="footer wrap">
     © 2026 <strong>Rutt Postiwala</strong> · Surat, Gujarat ·
     <a href="https://www.linkedin.com/in/rutt-postiwala-662416448" target="_blank" rel="noopener">LinkedIn</a> ·
     <a href="https://github.com/Ruttposty15" target="_blank" rel="noopener">GitHub</a> ·
     <a href="https://public.tableau.com/app/profile/rutt.postiwala" target="_blank" rel="noopener">Tableau Public</a>
   </footer>
 
-  <!-- Floating Bottom Pill Navigation Dock -->
-  <nav class="dock" aria-label="Section navigation">
-    <a href="#top" class="dock-link active">Home</a>
-    <a href="#projects" class="dock-link">Work</a>
-    <a href="#experience" class="dock-link">Exp</a>
-    <a href="#education" class="dock-link">Edu</a>
-    <a href="#skills" class="dock-link">Skills</a>
-    <a href="#certifications" class="dock-link">Certs</a>
-    <a href="#contact" class="dock-link">Contact</a>
-  </nav>
-
-  <script src="script.js?v=8.0"></script>
+  <script src="script.js?v=9.0"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 // ==========================================================================
-// Rutt Postiwala Portfolio — Dark Default Editorial Engine
+// Rutt Postiwala — Bento Dashboard Portfolio Script (Dark Soft Rose Default)
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -21,49 +21,52 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  const savedTheme = localStorage.getItem('rutt_theme_v8') || 'dark';
+  const savedTheme = localStorage.getItem('rutt_theme_v9') || 'dark';
   applyTheme(savedTheme);
 
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       applyTheme(next);
-      localStorage.setItem('rutt_theme_v8', next);
+      localStorage.setItem('rutt_theme_v9', next);
     });
   }
 
-  // 2. Smooth Anchor Scroll for Bottom Dock
-  const dockLinks = document.querySelectorAll('.dock-link');
-  dockLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-      const href = link.getAttribute('href');
-      if (href && href.startsWith('#')) {
-        e.preventDefault();
-        const target = document.getElementById(href.slice(1));
-        if (target) {
-          const top = target.getBoundingClientRect().top + window.pageYOffset - 20;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }
-      }
+  // 2. Mobile Menu Toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '✕' : '☰';
     });
-  });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = '☰';
+      });
+    });
+  }
 
   // 3. Scroll Spy & Top Progress Line
-  const sections = document.querySelectorAll('section[id], header[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const targets = document.querySelectorAll('[data-section]');
   const progressEl = document.getElementById('scroll-progress');
 
   window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY + 180;
-    let current = 'top';
+    const pos = window.scrollY + 140;
+    let active = 'overview';
 
-    sections.forEach(sec => {
-      if (scrollY >= sec.offsetTop) {
-        current = sec.id;
+    targets.forEach(el => {
+      if (pos >= el.offsetTop) {
+        active = el.dataset.section;
       }
     });
 
-    dockLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${active}`);
     });
 
     if (progressEl) {
@@ -72,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, { passive: true });
 
-  // 4. Typewriter Line
+  // 4. Typewriter Subtitle
   const lines = [
     "Excel · SQL · Tableau · Power BI · Python · Java",
     "Transforming Data into Actionable Business Insights",
@@ -115,11 +118,11 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.js-copy-email').forEach(btn => {
     btn.addEventListener('click', async () => {
       const email = btn.getAttribute('data-email');
-      const label = btn.textContent;
+      const original = btn.textContent;
       try {
         await navigator.clipboard.writeText(email);
-        btn.textContent = 'Copied email!';
-        setTimeout(() => { btn.textContent = label; }, 2000);
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = original; }, 2000);
       } catch (err) {
         console.error('Copy failed:', err);
       }
@@ -133,6 +136,6 @@ document.addEventListener('DOMContentLoaded', () => {
         entry.target.classList.add('visible');
       }
     });
-  }, { threshold: 0.08 });
+  }, { threshold: 0.06 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 });
