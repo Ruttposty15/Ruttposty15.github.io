@@ -1,6 +1,6 @@
 # Rutt Postiwala — Data Analytics Portfolio
 
-Official portfolio of **Rutt Postiwala** ([LinkedIn](https://www.linkedin.com/in/rutt-postiwala-662416448) · [GitHub](https://github.com/Ruttposty15) · [Tableau Public](https://public.tableau.com/app/profile/rutt.postiwala)), hosted on GitHub Pages with an **Editorial Split-Row Layout + Floating Bottom Dock** and a **Default Dark Obsidian & Champagne Gold** theme (plus optional warm light mode toggle).
+Official portfolio of **Rutt Postiwala** ([LinkedIn](https://www.linkedin.com/in/rutt-postiwala-662416448) · [GitHub](https://github.com/Ruttposty15) · [Tableau Public](https://public.tableau.com/app/profile/rutt.postiwala)), hosted on GitHub Pages with an **Editorial Split-Row Layout + Floating Bottom Dock** and a **Default Dark Deep Charcoal & Soft Rose / Blush Pink** theme (plus optional blush-ivory light mode toggle).
 
 **Live Site:** https://ruttposty15.github.io/
 
@@ -14,8 +14,8 @@ Official portfolio of **Rutt Postiwala** ([LinkedIn](https://www.linkedin.com/in
 
 ## Files
 - `index.html` — Editorial split-row layout & floating bottom dock markup
-- `style.css` — Default Dark Obsidian & Champagne Gold design system (+ warm light toggle)
+- `style.css` — Default Dark Deep Charcoal & Soft Rose design system (+ blush light toggle)
 - `script.js` — Dark-default theme toggle, scroll spy, progress bar, typewriter, and copy-email engine
-- `favicon.svg` — Custom **RP** obsidian & champagne gold monogram
+- `favicon.svg` — Custom **RP** deep charcoal & soft rose monogram
 - `assets/profile.jpg` — Profile headshot
 - `.nojekyll` — Direct static serving on GitHub Pages

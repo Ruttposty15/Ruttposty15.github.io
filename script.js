@@ -3,7 +3,7 @@
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Dark Default (Obsidian & Champagne Gold) / Optional Light Mode
+  // 1. Dark Default (Deep Charcoal & Soft Rose) / Optional Blush Light Mode
   const root = document.documentElement;
   const themeBtn = document.getElementById('theme-toggle');
   const themeIcon = document.getElementById('theme-icon');
@@ -21,14 +21,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  const savedTheme = localStorage.getItem('rutt_theme_v7') || 'dark';
+  const savedTheme = localStorage.getItem('rutt_theme_v8') || 'dark';
   applyTheme(savedTheme);
 
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       applyTheme(next);
-      localStorage.setItem('rutt_theme_v7', next);
+      localStorage.setItem('rutt_theme_v8', next);
     });
   }
 
