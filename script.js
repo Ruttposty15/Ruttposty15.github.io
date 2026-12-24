@@ -4,13 +4,13 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
-  // 1. Light (Warm Editorial Default) / Dark (Botanical) Theme System
+  // 1. Light (Executive Default) / Dark (Slate Navy) Theme System
   // --------------------------------------------------------------------------
   const themeBtn = document.getElementById('theme-toggle');
   const themeIcon = document.getElementById('theme-icon');
   const root = document.documentElement;
 
-  const savedTheme = localStorage.getItem('rutt_theme_v2') || 'light';
+  const savedTheme = localStorage.getItem('rutt_theme_v3') || 'light';
   applyTheme(savedTheme);
 
   function applyTheme(theme) {
@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       const target = current === 'dark' ? 'light' : 'dark';
       applyTheme(target);
-      localStorage.setItem('rutt_theme_v2', target);
+      localStorage.setItem('rutt_theme_v3', target);
     });
   }
 
