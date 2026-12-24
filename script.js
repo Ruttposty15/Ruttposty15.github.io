@@ -1,218 +1,145 @@
 // ==========================================================================
-// Rutt Postiwala Portfolio — Interactive Engine & Visual Systems
+// Rutt Postiwala Portfolio — Sidebar & Bento Interactive Script
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  // --------------------------------------------------------------------------
-  // 1. Light (Executive Default) / Dark (Slate Navy) Theme System
-  // --------------------------------------------------------------------------
-  const themeBtn = document.getElementById('theme-toggle');
-  const themeIcon = document.getElementById('theme-icon');
+  // 1. Light (Crisp Pearl & Teal) / Dark (Charcoal Seafoam) Theme Toggle
   const root = document.documentElement;
-
-  const savedTheme = localStorage.getItem('rutt_theme_v4') || 'light';
-  applyTheme(savedTheme);
+  const themeBtns = document.querySelectorAll('.js-theme-toggle');
 
   function applyTheme(theme) {
     if (theme === 'dark') {
       root.setAttribute('data-theme', 'dark');
-      if (themeIcon) themeIcon.textContent = '☀️';
+      themeBtns.forEach(btn => {
+        const icon = btn.querySelector('.js-theme-icon');
+        const label = btn.querySelector('.js-theme-label');
+        if (icon) icon.textContent = '☀️';
+        if (label) label.textContent = 'Light';
+      });
     } else {
       root.removeAttribute('data-theme');
-      if (themeIcon) themeIcon.textContent = '🌙';
+      themeBtns.forEach(btn => {
+        const icon = btn.querySelector('.js-theme-icon');
+        const label = btn.querySelector('.js-theme-label');
+        if (icon) icon.textContent = '🌙';
+        if (label) label.textContent = 'Dark';
+      });
     }
   }
 
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-      const target = current === 'dark' ? 'light' : 'dark';
-      applyTheme(target);
-      localStorage.setItem('rutt_theme_v4', target);
+  const savedTheme = localStorage.getItem('rutt_theme_v6') || 'light';
+  applyTheme(savedTheme);
+
+  themeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      localStorage.setItem('rutt_theme_v6', next);
     });
-  }
+  });
 
-  // --------------------------------------------------------------------------
-  // 2. Smooth Navigation & Accurate Scroll-to-Section
-  // --------------------------------------------------------------------------
-  const navLinks = document.querySelectorAll('.nav-item, .drawer-link, #brandLink');
-
-  navLinks.forEach(link => {
+  // 2. Smooth Scroll & Active Sidebar Link
+  const sideLinks = document.querySelectorAll('.side-link');
+  sideLinks.forEach(link => {
     link.addEventListener('click', (e) => {
       const href = link.getAttribute('href');
       if (href && href.startsWith('#')) {
         e.preventDefault();
-        const targetId = href.substring(1);
-        const targetEl = document.getElementById(targetId);
-
-        if (targetEl) {
-          const navHeight = 85;
-          const elementPosition = targetEl.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - navHeight;
-
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: 'smooth'
-          });
-
-          const mobileDrawer = document.getElementById('mobile-drawer');
-          const mobileBtn = document.getElementById('mobile-menu-btn');
-          if (mobileDrawer && mobileDrawer.classList.contains('open')) {
-            mobileDrawer.classList.remove('open');
-            if (mobileBtn) {
-              mobileBtn.setAttribute('aria-expanded', 'false');
-              const middleBar = mobileBtn.querySelector('.hamburger-bar:nth-child(2)');
-              if (middleBar) middleBar.style.opacity = '1';
-            }
-          }
-
-          document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-          const matchingNavItem = document.querySelector(`.nav-item[href="#${targetId}"]`);
-          if (matchingNavItem) matchingNavItem.classList.add('active');
+        const target = document.getElementById(href.slice(1));
+        if (target) {
+          const offset = window.innerWidth <= 980 ? 74 : 24;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
         }
       }
     });
   });
 
-  // --------------------------------------------------------------------------
-  // 3. Scroll Spy & Progress Bar
-  // --------------------------------------------------------------------------
+  // 3. Scroll Spy & Top Progress Bar
   const sections = document.querySelectorAll('section[id]');
+  const progressEl = document.getElementById('scroll-progress');
+
   window.addEventListener('scroll', () => {
-    let currentId = '';
-    const scrollPos = window.scrollY + 120;
+    const pos = window.scrollY + 140;
+    let activeId = 'about';
 
     sections.forEach(sec => {
-      const top = sec.offsetTop;
-      const height = sec.offsetHeight;
-      if (scrollPos >= top && scrollPos < top + height) {
-        currentId = sec.getAttribute('id');
+      if (pos >= sec.offsetTop) {
+        activeId = sec.id;
       }
     });
 
-    if (currentId) {
-      document.querySelectorAll('.nav-item').forEach(item => {
-        item.classList.remove('active');
-        if (item.getAttribute('href') === `#${currentId}`) {
-          item.classList.add('active');
-        }
-      });
-    }
+    sideLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+    });
 
-    const progressEl = document.getElementById('scroll-progress');
     if (progressEl) {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-      progressEl.style.width = pct + '%';
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
     }
   }, { passive: true });
 
-  // --------------------------------------------------------------------------
-  // 4. Mobile Menu Drawer Toggle
-  // --------------------------------------------------------------------------
-  const mobileBtn = document.getElementById('mobile-menu-btn');
-  const mobileDrawer = document.getElementById('mobile-drawer');
-  if (mobileBtn && mobileDrawer) {
-    mobileBtn.addEventListener('click', () => {
-      const isOpen = mobileDrawer.classList.toggle('open');
-      mobileBtn.setAttribute('aria-expanded', String(isOpen));
-      const middleBar = mobileBtn.querySelector('.hamburger-bar:nth-child(2)');
-      if (middleBar) middleBar.style.opacity = isOpen ? '0' : '1';
-    });
-  }
-
-  // --------------------------------------------------------------------------
-  // 5. Dynamic Typewriter Role Animation
-  //    Edit this list to customize the rotating titles under your name
-  // --------------------------------------------------------------------------
+  // 4. Typewriter Subtitle
   const roles = [
-    "Data Analyst | Transforming Data into Insights",
     "Excel · SQL · Tableau · Power BI · Python · Java",
-    "B.E. Computer Engineering (GTU, 9.01 CGPA)",
+    "Transforming Data into Actionable Business Insights",
+    "B.E. Computer Engineering · GTU",
     "SkillCourse Power BI Certified",
     "Open to Work · On-site · Hybrid · Remote"
   ];
-  let roleIdx = 0;
-  let charIdx = 0;
+  let rIdx = 0;
+  let cIdx = 0;
   let deleting = false;
   const typeEl = document.getElementById('typewriter-text');
 
-  function tickTypewriter() {
+  function tick() {
     if (!typeEl) return;
-    const current = roles[roleIdx];
+    const text = roles[rIdx];
     if (!deleting) {
-      charIdx++;
-      typeEl.textContent = current.slice(0, charIdx);
-      if (charIdx === current.length) {
+      cIdx++;
+      typeEl.textContent = text.slice(0, cIdx);
+      if (cIdx === text.length) {
         deleting = true;
-        setTimeout(tickTypewriter, 2000);
+        setTimeout(tick, 2200);
         return;
       }
-      setTimeout(tickTypewriter, 48);
+      setTimeout(tick, 42);
     } else {
-      charIdx--;
-      typeEl.textContent = current.slice(0, charIdx);
-      if (charIdx === 0) {
+      cIdx--;
+      typeEl.textContent = text.slice(0, cIdx);
+      if (cIdx === 0) {
         deleting = false;
-        roleIdx = (roleIdx + 1) % roles.length;
-        setTimeout(tickTypewriter, 300);
+        rIdx = (rIdx + 1) % roles.length;
+        setTimeout(tick, 260);
         return;
       }
-      setTimeout(tickTypewriter, 24);
+      setTimeout(tick, 20);
     }
   }
-  setTimeout(tickTypewriter, 800);
+  setTimeout(tick, 700);
 
-  // --------------------------------------------------------------------------
-  // 6. One-Click Email Copy Helper
-  // --------------------------------------------------------------------------
-  const copyBtn = document.getElementById('copyEmailBtn');
-  const copyHint = document.getElementById('copyHint');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.getAttribute('data-email');
+  // 5. One-Click Email Copy
+  document.querySelectorAll('.js-copy-email').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const email = btn.getAttribute('data-email');
+      const original = btn.textContent;
       try {
         await navigator.clipboard.writeText(email);
-        if (copyHint) {
-          copyHint.textContent = 'Copied!';
-          copyHint.style.background = 'rgba(16, 185, 129, 0.25)';
-          copyHint.style.color = '#34d399';
-          setTimeout(() => {
-            copyHint.textContent = 'Copy';
-            copyHint.style.background = 'var(--bg-pill)';
-            copyHint.style.color = 'var(--accent-cyan)';
-          }, 2200);
-        }
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = original; }, 2000);
       } catch (err) {
-        console.error('Failed to copy email:', err);
+        console.error('Copy failed:', err);
       }
-    });
-  }
-
-  // --------------------------------------------------------------------------
-  // 7. Project Filtering Buttons (ready if you add .filter-btn elements)
-  // --------------------------------------------------------------------------
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.dataset.filter;
-      document.querySelectorAll('#projects-grid .project-card').forEach(card => {
-        card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
-      });
     });
   });
 
-  // --------------------------------------------------------------------------
-  // 8. Scroll Reveal Animations (IntersectionObserver)
-  // --------------------------------------------------------------------------
+  // 6. Scroll Reveal
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 });
