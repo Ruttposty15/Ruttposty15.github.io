@@ -1,76 +1,69 @@
 // ==========================================================================
-// Rutt Postiwala Portfolio — Sidebar & Bento Interactive Script
+// Rutt Postiwala Portfolio — Dark Default Editorial Engine
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Light (Crisp Pearl & Teal) / Dark (Charcoal Seafoam) Theme Toggle
+  // 1. Dark Default (Obsidian & Champagne Gold) / Optional Light Mode
   const root = document.documentElement;
-  const themeBtns = document.querySelectorAll('.js-theme-toggle');
+  const themeBtn = document.getElementById('theme-toggle');
+  const themeIcon = document.getElementById('theme-icon');
+  const themeLabel = document.getElementById('theme-label');
 
   function applyTheme(theme) {
-    if (theme === 'dark') {
-      root.setAttribute('data-theme', 'dark');
-      themeBtns.forEach(btn => {
-        const icon = btn.querySelector('.js-theme-icon');
-        const label = btn.querySelector('.js-theme-label');
-        if (icon) icon.textContent = '☀️';
-        if (label) label.textContent = 'Light';
-      });
+    if (theme === 'light') {
+      root.setAttribute('data-theme', 'light');
+      if (themeIcon) themeIcon.textContent = '🌙';
+      if (themeLabel) themeLabel.textContent = 'Dark';
     } else {
       root.removeAttribute('data-theme');
-      themeBtns.forEach(btn => {
-        const icon = btn.querySelector('.js-theme-icon');
-        const label = btn.querySelector('.js-theme-label');
-        if (icon) icon.textContent = '🌙';
-        if (label) label.textContent = 'Dark';
-      });
+      if (themeIcon) themeIcon.textContent = '☀️';
+      if (themeLabel) themeLabel.textContent = 'Light';
     }
   }
 
-  const savedTheme = localStorage.getItem('rutt_theme_v6') || 'light';
+  const savedTheme = localStorage.getItem('rutt_theme_v7') || 'dark';
   applyTheme(savedTheme);
 
-  themeBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       applyTheme(next);
-      localStorage.setItem('rutt_theme_v6', next);
+      localStorage.setItem('rutt_theme_v7', next);
     });
-  });
+  }
 
-  // 2. Smooth Scroll & Active Sidebar Link
-  const sideLinks = document.querySelectorAll('.side-link');
-  sideLinks.forEach(link => {
+  // 2. Smooth Anchor Scroll for Bottom Dock
+  const dockLinks = document.querySelectorAll('.dock-link');
+  dockLinks.forEach(link => {
     link.addEventListener('click', (e) => {
       const href = link.getAttribute('href');
       if (href && href.startsWith('#')) {
         e.preventDefault();
         const target = document.getElementById(href.slice(1));
         if (target) {
-          const offset = window.innerWidth <= 980 ? 74 : 24;
-          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - 20;
           window.scrollTo({ top, behavior: 'smooth' });
         }
       }
     });
   });
 
-  // 3. Scroll Spy & Top Progress Bar
-  const sections = document.querySelectorAll('section[id]');
+  // 3. Scroll Spy & Top Progress Line
+  const sections = document.querySelectorAll('section[id], header[id]');
   const progressEl = document.getElementById('scroll-progress');
 
   window.addEventListener('scroll', () => {
-    const pos = window.scrollY + 140;
-    let activeId = 'about';
+    const scrollY = window.scrollY + 180;
+    let current = 'top';
 
     sections.forEach(sec => {
-      if (pos >= sec.offsetTop) {
-        activeId = sec.id;
+      if (scrollY >= sec.offsetTop) {
+        current = sec.id;
       }
     });
 
-    sideLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+    dockLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
     });
 
     if (progressEl) {
@@ -79,22 +72,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, { passive: true });
 
-  // 4. Typewriter Subtitle
-  const roles = [
+  // 4. Typewriter Line
+  const lines = [
     "Excel · SQL · Tableau · Power BI · Python · Java",
     "Transforming Data into Actionable Business Insights",
     "B.E. Computer Engineering · GTU",
     "SkillCourse Power BI Certified",
     "Open to Work · On-site · Hybrid · Remote"
   ];
-  let rIdx = 0;
+  let lIdx = 0;
   let cIdx = 0;
   let deleting = false;
   const typeEl = document.getElementById('typewriter-text');
 
   function tick() {
     if (!typeEl) return;
-    const text = roles[rIdx];
+    const text = lines[lIdx];
     if (!deleting) {
       cIdx++;
       typeEl.textContent = text.slice(0, cIdx);
@@ -103,30 +96,30 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(tick, 2200);
         return;
       }
-      setTimeout(tick, 42);
+      setTimeout(tick, 40);
     } else {
       cIdx--;
       typeEl.textContent = text.slice(0, cIdx);
       if (cIdx === 0) {
         deleting = false;
-        rIdx = (rIdx + 1) % roles.length;
+        lIdx = (lIdx + 1) % lines.length;
         setTimeout(tick, 260);
         return;
       }
       setTimeout(tick, 20);
     }
   }
-  setTimeout(tick, 700);
+  setTimeout(tick, 650);
 
   // 5. One-Click Email Copy
   document.querySelectorAll('.js-copy-email').forEach(btn => {
     btn.addEventListener('click', async () => {
       const email = btn.getAttribute('data-email');
-      const original = btn.textContent;
+      const label = btn.textContent;
       try {
         await navigator.clipboard.writeText(email);
-        btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = original; }, 2000);
+        btn.textContent = 'Copied email!';
+        setTimeout(() => { btn.textContent = label; }, 2000);
       } catch (err) {
         console.error('Copy failed:', err);
       }

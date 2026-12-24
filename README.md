@@ -1,6 +1,6 @@
 # Rutt Postiwala — Data Analytics Portfolio
 
-Official portfolio of **Rutt Postiwala** ([LinkedIn](https://www.linkedin.com/in/rutt-postiwala-662416448) · [GitHub](https://github.com/Ruttposty15) · [Tableau Public](https://public.tableau.com/app/profile/rutt.postiwala)), hosted on GitHub Pages with a **Sticky Sidebar + Bento Layout** and **Crisp Pearl & Deep Teal** theme (plus Charcoal Seafoam dark mode toggle).
+Official portfolio of **Rutt Postiwala** ([LinkedIn](https://www.linkedin.com/in/rutt-postiwala-662416448) · [GitHub](https://github.com/Ruttposty15) · [Tableau Public](https://public.tableau.com/app/profile/rutt.postiwala)), hosted on GitHub Pages with an **Editorial Split-Row Layout + Floating Bottom Dock** and a **Default Dark Obsidian & Champagne Gold** theme (plus optional warm light mode toggle).
 
 **Live Site:** https://ruttposty15.github.io/
 
@@ -13,9 +13,9 @@ Official portfolio of **Rutt Postiwala** ([LinkedIn](https://www.linkedin.com/in
 - **Skills:** Statistics, Power BI, Tableau, Excel, Python, SQL, DBMS, Databases, Java, C++, C, PHP, Android Studio
 
 ## Files
-- `index.html` — Sidebar + Bento portfolio markup & SEO / JSON-LD metadata
-- `style.css` — Crisp Pearl & Deep Teal design system with dark mode
-- `script.js` — Theme toggle, scroll spy, progress bar, typewriter, and copy-email engine
-- `favicon.svg` — Custom **RP** deep teal monogram
+- `index.html` — Editorial split-row layout & floating bottom dock markup
+- `style.css` — Default Dark Obsidian & Champagne Gold design system (+ warm light toggle)
+- `script.js` — Dark-default theme toggle, scroll spy, progress bar, typewriter, and copy-email engine
+- `favicon.svg` — Custom **RP** obsidian & champagne gold monogram
 - `assets/profile.jpg` — Profile headshot
 - `.nojekyll` — Direct static serving on GitHub Pages
