@@ -4,15 +4,18 @@ Official portfolio of **Rutt Postiwala** ([LinkedIn](https://www.linkedin.com/in
 
 **Live Site:** https://ruttposty15.github.io/
 
-## Featured Highlights
-- **SWYNEX Technologies Data Analyst Internship** — [Blinkit Grocery Sales Analysis](https://github.com/Ruttposty15/blinkit-data-cleaning) (8,523 records, Python/Pandas cleaning, 6 EDA charts)
-- **Live BI Dashboard** — [Interactive Tableau Public Dashboard](https://public.tableau.com/app/profile/rutt.postiwala/viz/Blinkit_17971868978350/Dashboard12)
-- **Responsive Executive UI** — Light/Dark theme toggle, sticky header, mobile drawer, scroll spy, typewriter roles, and one-click email copy
+## Highlights
+- **Education (GTU):** B.E. Computer Engineering (**9.01 CGPA**, 2020–2023) · Diploma in Computer Engineering (**9.71 CGPA**, 2017–2020)
+- **Certification:** [30 Days Power BI Micro Course — SkillCourse](https://edu.skillcourse.in/view-certificate/SC-ITAAGUZZCK) (Issued Nov 2026 · ID: `SC-ITAAGUZZCK`)
+- **Experience:**
+  - **Data Analyst Intern — SWYNEX Technologies** ([Blinkit Grocery Sales Analysis](https://github.com/Ruttposty15/blinkit-data-cleaning) & [Live Tableau Dashboard](https://public.tableau.com/app/profile/rutt.postiwala/viz/Blinkit_17971868978350/Dashboard12))
+  - **Android Developer Intern — UpHold Solution LLP** (Jan–Jun 2023 · Photo Collage Maker)
+- **Skills:** Statistics, Power BI, Tableau, Excel, Python, SQL, DBMS, Databases, Java, C++, C, PHP, Android Studio
 
 ## Files
-- `index.html` — Semantic portfolio markup & SEO / Open Graph / JSON-LD metadata
+- `index.html` — Full portfolio markup & SEO / Open Graph / JSON-LD metadata
 - `style.css` — Executive white, pearl, obsidian, and deep plum design system
 - `script.js` — Theme toggle, smooth scroll, scroll spy, typewriter, and copy-email engine
-- `favicon.svg` — Custom **RP** executive navy monogram
+- `favicon.svg` — Custom **RP** deep plum monogram
 - `assets/profile.jpg` — Profile headshot
 - `.nojekyll` — Direct static serving on GitHub Pages

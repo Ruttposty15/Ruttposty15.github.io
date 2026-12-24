@@ -126,11 +126,11 @@ document.addEventListener('DOMContentLoaded', () => {
   //    Edit this list to customize the rotating titles under your name
   // --------------------------------------------------------------------------
   const roles = [
-    "Data Analyst & BI Developer",
-    "Python, Pandas & EDA Specialist",
-    "Interactive Tableau Dashboard Builder",
-    "SWYNEX Technologies Data Analyst Intern",
-    "Open to Data Analytics Opportunities"
+    "Data Analyst | Transforming Data into Insights",
+    "Excel · SQL · Tableau · Power BI · Python · Java",
+    "B.E. Computer Engineering (GTU, 9.01 CGPA)",
+    "SkillCourse Power BI Certified",
+    "Open to Work · On-site · Hybrid · Remote"
   ];
   let roleIdx = 0;
   let charIdx = 0;
