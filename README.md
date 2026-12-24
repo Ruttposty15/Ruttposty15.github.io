@@ -1,6 +1,6 @@
 # Rutt Postiwala — Data Analytics Portfolio
 
-Official portfolio of **Rutt Postiwala** ([LinkedIn](https://www.linkedin.com/in/rutt-postiwala-662416448) · [GitHub](https://github.com/Ruttposty15) · [Tableau Public](https://public.tableau.com/app/profile/rutt.postiwala)), hosted on GitHub Pages with an **12-Column Bento Box Dashboard Layout** and a **Default Dark Deep Charcoal & Soft Rose / Blush Pink** theme (plus optional blush-ivory light mode toggle).
+Official portfolio of **Rutt Postiwala** ([LinkedIn](https://www.linkedin.com/in/rutt-postiwala-662416448) · [GitHub](https://github.com/Ruttposty15) · [Tableau Public](https://public.tableau.com/app/profile/rutt.postiwala)), hosted on GitHub Pages with an **Executive Professional Portfolio Layout** and a **Default Dark Refined Charcoal & Dusty Rose** theme (plus optional crisp blush light mode toggle).
 
 **Live Site:** https://ruttposty15.github.io/
 
@@ -13,7 +13,7 @@ Official portfolio of **Rutt Postiwala** ([LinkedIn](https://www.linkedin.com/in
 - **Skills:** Statistics, Power BI, Tableau, Excel, Python, SQL, DBMS, Databases, Java, C++, C, PHP, Android Studio
 
 ## Files
-- `index.html` — 12-column Bento dashboard markup & slim top bar
+- `index.html` — Executive portfolio layout & two-column case study markup
 - `style.css` — Default Dark Deep Charcoal & Soft Rose design system (+ blush light toggle)
 - `script.js` — Dark-default theme toggle, scroll spy, progress bar, typewriter, and copy-email engine
 - `favicon.svg` — Custom **RP** deep charcoal & soft rose monogram

@@ -1,141 +1,128 @@
 // ==========================================================================
-// Rutt Postiwala — Bento Dashboard Portfolio Script (Dark Soft Rose Default)
+// Rutt Postiwala — Executive Professional Portfolio Script
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Dark Default (Deep Charcoal & Soft Rose) / Optional Blush Light Mode
+  // 1. Dark Default (Refined Charcoal & Dusty Rose) / Optional Crisp Light Mode
   const root = document.documentElement;
   const themeBtn = document.getElementById('theme-toggle');
   const themeIcon = document.getElementById('theme-icon');
-  const themeLabel = document.getElementById('theme-label');
 
   function applyTheme(theme) {
     if (theme === 'light') {
       root.setAttribute('data-theme', 'light');
       if (themeIcon) themeIcon.textContent = '🌙';
-      if (themeLabel) themeLabel.textContent = 'Dark';
     } else {
       root.removeAttribute('data-theme');
       if (themeIcon) themeIcon.textContent = '☀️';
-      if (themeLabel) themeLabel.textContent = 'Light';
     }
   }
 
-  const savedTheme = localStorage.getItem('rutt_theme_v9') || 'dark';
+  const savedTheme = localStorage.getItem('rutt_theme_v10') || 'dark';
   applyTheme(savedTheme);
 
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       applyTheme(next);
-      localStorage.setItem('rutt_theme_v9', next);
+      localStorage.setItem('rutt_theme_v10', next);
     });
   }
 
-  // 2. Mobile Menu Toggle
+  // 2. Mobile Menu Drawer
   const menuBtn = document.getElementById('menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  if (menuBtn && mobileMenu) {
+  const drawer = document.getElementById('mobile-drawer');
+  if (menuBtn && drawer) {
     menuBtn.addEventListener('click', () => {
-      const open = mobileMenu.classList.toggle('open');
+      const open = drawer.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', String(open));
       menuBtn.textContent = open ? '✕' : '☰';
     });
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.remove('open');
+    drawer.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        drawer.classList.remove('open');
         menuBtn.setAttribute('aria-expanded', 'false');
         menuBtn.textContent = '☰';
       });
     });
   }
 
-  // 3. Scroll Spy & Top Progress Line
+  // 3. Scroll Spy & Reading Progress Line
   const navLinks = document.querySelectorAll('.nav-link');
-  const targets = document.querySelectorAll('[data-section]');
-  const progressEl = document.getElementById('scroll-progress');
+  const sections = document.querySelectorAll('section[id]');
+  const progress = document.getElementById('scroll-progress');
 
   window.addEventListener('scroll', () => {
     const pos = window.scrollY + 140;
-    let active = 'overview';
-
-    targets.forEach(el => {
-      if (pos >= el.offsetTop) {
-        active = el.dataset.section;
-      }
+    let active = 'about';
+    sections.forEach(sec => {
+      if (pos >= sec.offsetTop) active = sec.id;
     });
-
     navLinks.forEach(link => {
       link.classList.toggle('active', link.getAttribute('href') === `#${active}`);
     });
-
-    if (progressEl) {
+    if (progress) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      progressEl.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+      progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
     }
   }, { passive: true });
 
-  // 4. Typewriter Subtitle
+  // 4. Subtle Typewriter Subtitle
   const lines = [
-    "Excel · SQL · Tableau · Power BI · Python · Java",
+    "Data Analyst · Excel · SQL · Tableau · Power BI · Python · Java",
     "Transforming Data into Actionable Business Insights",
     "B.E. Computer Engineering · GTU",
-    "SkillCourse Power BI Certified",
-    "Open to Work · On-site · Hybrid · Remote"
+    "SkillCourse Power BI Certified"
   ];
-  let lIdx = 0;
-  let cIdx = 0;
-  let deleting = false;
+  let i = 0, j = 0, del = false;
   const typeEl = document.getElementById('typewriter-text');
 
   function tick() {
     if (!typeEl) return;
-    const text = lines[lIdx];
-    if (!deleting) {
-      cIdx++;
-      typeEl.textContent = text.slice(0, cIdx);
-      if (cIdx === text.length) {
-        deleting = true;
-        setTimeout(tick, 2200);
+    const s = lines[i];
+    if (!del) {
+      j++;
+      typeEl.textContent = s.slice(0, j);
+      if (j === s.length) {
+        del = true;
+        setTimeout(tick, 2400);
         return;
       }
-      setTimeout(tick, 40);
+      setTimeout(tick, 38);
     } else {
-      cIdx--;
-      typeEl.textContent = text.slice(0, cIdx);
-      if (cIdx === 0) {
-        deleting = false;
-        lIdx = (lIdx + 1) % lines.length;
-        setTimeout(tick, 260);
+      j--;
+      typeEl.textContent = s.slice(0, j);
+      if (j === 0) {
+        del = false;
+        i = (i + 1) % lines.length;
+        setTimeout(tick, 280);
         return;
       }
-      setTimeout(tick, 20);
+      setTimeout(tick, 18);
     }
   }
-  setTimeout(tick, 650);
+  setTimeout(tick, 700);
 
   // 5. One-Click Email Copy
-  document.querySelectorAll('.js-copy-email').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const email = btn.getAttribute('data-email');
-      const original = btn.textContent;
+  const copyBtn = document.getElementById('copyEmailBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.getAttribute('data-email');
       try {
         await navigator.clipboard.writeText(email);
-        btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = original; }, 2000);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
       } catch (err) {
         console.error('Copy failed:', err);
       }
     });
-  });
+  }
 
   // 6. Scroll Reveal
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
+      if (entry.isIntersecting) entry.target.classList.add('visible');
     });
-  }, { threshold: 0.06 });
+  }, { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 });
