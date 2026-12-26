@@ -5,7 +5,7 @@ Official portfolio of **Rutt Postiwala** ([LinkedIn](https://www.linkedin.com/in
 **Live Site:** https://ruttposty15.github.io/
 
 ## Highlights
-- **Education (GTU):** B.E. Computer Engineering (2020–2023) · Diploma in Computer Engineering (2017–2020)
+- **Education:** Fingertips Data Analyst Course (Ahmedabad, Aug 2026 – Present) · B.E. Computer Engineering, SCET Surat (Oct 2020 – Jun 2023) · Diploma Computer Engineering, Government Polytechnic for Girls, Surat (Aug 2017 – Jun 2020)
 - **Certification:** [30 Days Power BI Micro Course — SkillCourse](https://edu.skillcourse.in/view-certificate/SC-ITAAGUZZCK) (Issued Nov 2026 · ID: `SC-ITAAGUZZCK`)
 - **Experience:**
   - **Data Analyst Intern — SWYNEX Technologies** ([Blinkit Grocery Sales Analysis](https://github.com/Ruttposty15/blinkit-data-cleaning) & [Live Tableau Dashboard](https://public.tableau.com/app/profile/rutt.postiwala/viz/Blinkit_17971868978350/Dashboard12))
@@ -13,6 +13,7 @@ Official portfolio of **Rutt Postiwala** ([LinkedIn](https://www.linkedin.com/in
 - **Skills:** Statistics, Power BI, Tableau, Excel, Python, SQL, DBMS, Databases, Java, C++, C, PHP, Android Studio
 
 ## Files
+- `resume.html` — Print-ready single-page web resume (Download / Print PDF)
 - `index.html` — Executive portfolio layout & two-column case study markup
 - `style.css` — Default Dark Deep Charcoal & Soft Rose design system (+ blush light toggle)
 - `script.js` — Dark-default theme toggle, scroll spy, progress bar, typewriter, and copy-email engine

@@ -664,6 +664,12 @@ code {
   gap: 20px;
 }
 
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -975,7 +981,8 @@ code {
     border-bottom: 1px solid var(--border);
   }
   .skills-grid,
-  .grid-2 {
+  .grid-2,
+  .grid-3 {
     grid-template-columns: 1fr;
   }
   .nav-links,
