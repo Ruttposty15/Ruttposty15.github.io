@@ -7,7 +7,7 @@ Official portfolio of **Rutt Postiwala** ([LinkedIn](https://www.linkedin.com/in
 ## Highlights
 - **Education:** Fingertips Data Analyst Course (Ahmedabad, Aug 2026 – Present) · B.E. Computer Engineering, SCET Surat (Oct 2020 – Jun 2023) · Diploma Computer Engineering, Government Polytechnic for Girls, Surat (Aug 2017 – Jun 2020)
 - **Certification:** [30 Days Power BI Micro Course — SkillCourse](https://edu.skillcourse.in/view-certificate/SC-ITAAGUZZCK) (Issued Nov 2026 · ID: `SC-ITAAGUZZCK`)
-- **Tableau Projects:** Blinkit Grocery Sales Analysis · Zomato Restaurant Analytics (`assets/workbooks/Zomato.twbx`, 16 sheets + story) · Video Game Global Sales Analysis (`assets/workbooks/VideoGame.twbx`, 17 sheets + story)
+- **Tableau Projects:** [Blinkit Grocery Sales Analysis](https://public.tableau.com/app/profile/rutt.postiwala/viz/Blinkit_17971868978350/Dashboard12) · [Zomato Restaurant Analytics](https://public.tableau.com/app/profile/rutt.postiwala/viz/Zomato_17958936825420/Dashboard1) (16 sheets + story) · Video Game Global Sales Analysis (`assets/workbooks/VideoGame.twbx`, 17 sheets + story)
 - **Experience:**
   - **Data Analyst Intern — SWYNEX Technologies** ([Blinkit Grocery Sales Analysis](https://github.com/Ruttposty15/blinkit-data-cleaning) & [Live Tableau Dashboard](https://public.tableau.com/app/profile/rutt.postiwala/viz/Blinkit_17971868978350/Dashboard12))
   - **Android Developer Intern — UpHold Solution LLP** (Jan–Jun 2023 · Photo Collage Maker)
