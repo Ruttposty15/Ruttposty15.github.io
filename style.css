@@ -450,27 +450,35 @@ code {
 }
 
 /* ==========================================================================
-   Metrics Rule Bar
+   Metrics Card Row (Rounded Cards with Accent Glow on Hover)
    ========================================================================== */
 .metrics-bar {
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-alt);
+  padding: 28px 0 12px;
+  background: transparent;
 }
 
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
 }
 
 .metric {
-  padding: 30px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border-accent);
+  border-radius: 14px;
+  padding: 24px 18px;
   text-align: center;
-  border-right: 1px solid var(--border);
+  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease;
 }
 
-.metric:last-child {
-  border-right: none;
+.metric:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 32px -6px rgba(232, 162, 178, 0.35), 0 0 18px -4px rgba(232, 162, 178, 0.24);
 }
 
 .metric-num {
@@ -478,14 +486,26 @@ code {
   font-size: 2rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--text);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 55%, #f5d0d9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+[data-theme="light"] .metric-num {
+  background: linear-gradient(135deg, #89324a 0%, #be4c6b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .metric-lbl {
-  font-size: 0.8rem;
-  color: var(--text-3);
-  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--text-2);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 /* ==========================================================================
@@ -972,13 +992,7 @@ code {
   }
   .metrics-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .metric:nth-child(2) {
-    border-right: none;
-  }
-  .metric:nth-child(1),
-  .metric:nth-child(2) {
-    border-bottom: 1px solid var(--border);
+    gap: 14px;
   }
   .skills-grid,
   .grid-2,
